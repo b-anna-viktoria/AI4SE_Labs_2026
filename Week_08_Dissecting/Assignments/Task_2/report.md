@@ -1,0 +1,5 @@
+I use GitHub Copilot in VS Code. Copilot does not provide a straightforward way to create custom slash commands directly through its user interface. According to the documentation, custom prompts can be created as part of the customization features, but this option was not available in my installation.
+
+As an alternative, I created a prompts folder inside the .github directory of my repository and added a custom prompt file. This prompt can be invoked similarly to a slash command and provides reusable instructions for common tasks. For this assignment, I created a command that performs a code review of the currently selected file and suggests possible improvements.
+
+One limitation of this approach is that the custom prompt is stored inside the repository and is therefore available only for that specific project. Unlike a true global slash command, it is not automatically available in all repositories.

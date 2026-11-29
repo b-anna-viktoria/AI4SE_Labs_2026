@@ -1,0 +1,1 @@
+GitHub Copilot does not have a built in AGENTS.md file, but itsupports project instruction files through the Customizations interface. I opened Instructions tab, selected "+" next to User, and created an AGENTS.instructions.md file. I then added repository-specific instructions regarding code modifications, testing, documentation, and learning-oriented explanations.

@@ -1,0 +1,2 @@
+GitHub Copilot in VS Code does not provide a direct way to modify a system prompt. That's likely because system prompts may contain important instructions that are neccessary for the safe operation od the agent, and editing it freely could cause verious problems.
+Instead, I used a repository-level instruction file (.github/copilot-instructions.md) to customize Copilot's behavior. I added  instructions regarding generating code, e.g. for Copilot to always consider edge cases and input validation when generating code suggestions.
