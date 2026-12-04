@@ -1,0 +1,285 @@
+{
+    "task1":  {
+                  "timestamp":  "2026-12-02T19:48:48.128+01:00",
+                  "repository":  "dragon-rider",
+                  "questions_processed":  4,
+                  "total_input_tokens":  950374,
+                  "total_output_tokens":  12240,
+                  "total_tokens":  962614,
+                  "average_inference_time_ms":  59283.5,
+                  "telemetry_available":  true,
+                  "telemetry_method":  "Runtime assistant_usage_events summed per question-specific analysis run; inference time sums recorded duration_ms across that run\u0027s model invocations.",
+                  "results":  [
+                                  {
+                                      "question_id":  1,
+                                      "question":  "\u003cp\u003eI am try to get the DragonRider (\u003ca href=\"http://dragon-rider.org/\" rel=\"nofollow\"\u003edragon-rider.org\u003c/a\u003e) web console to work. According to the documentation on the website, I use the following configuration:\u003c/p\u003e\r\n\r\n\u003cpre class=\"lang-xml prettyprint-override\"\u003e\u003ccode\u003e\u0026lt;servlet\u0026gt;\r\n    \u0026lt;servlet-name\u0026gt;dragon-rider-console\u0026lt;/servlet-name\u0026gt;\r\n    \u0026lt;servlet-class\u0026gt;org.dragonrider.web.embedded.HeraldServlet\u0026lt;/servlet-class\u0026gt;\r\n    \u0026lt;init-param\u0026gt;\r\n        \u0026lt;param-name\u0026gt;runeprovider\u0026lt;/param-name\u0026gt;\r\n        \u0026lt;param-value\u0026gt;\u0026lt;path to class\u0026gt;.DragonRoost\u0026lt;/param-value\u0026gt;\r\n    \u0026lt;/init-param\u0026gt;\r\n    \u0026lt;load-on-startup\u0026gt;1\u0026lt;/load-on-startup\u0026gt;\r\n\u0026lt;/servlet\u0026gt;\r\n\r\n\u0026lt;servlet-mapping\u0026gt;\r\n    \u0026lt;servlet-name\u0026gt;dragon-rider-console\u0026lt;/servlet-name\u0026gt;\r\n    \u0026lt;url-pattern\u0026gt;/dragon-rider-console\u0026lt;/url-pattern\u0026gt;\r\n\u0026lt;/servlet-mapping\u0026gt;\r\n\r\n\u0026lt;welcome-file-list\u0026gt;\r\n    \u0026lt;welcome-file\u0026gt;index.jsp\u0026lt;/welcome-file\u0026gt;\r\n\u0026lt;/welcome-file-list\u0026gt;\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\r\n\u003cp\u003eMy implementation of \u003ccode\u003eRuneProvider\u003c/code\u003e is:  \u003c/p\u003e\r\n\r\n\u003cpre\u003e\u003ccode\u003eimport org.dragonrider.DragonRider;\r\nimport org.dragonrider.web.RuneProvider;\r\nimport org.springframework.beans.factory.annotation.Autowired;\r\nimport org.springframework.context.annotation.Bean;\r\nimport org.springframework.stereotype.Component;\r\nimport org.springframework.stereotype.Service;\r\n\r\n/**\r\n * Created by itaykl on 17/06/2015.\r\n */\r\n@Component\r\npublic class DragonRoost implements RuneProvider{\r\n\r\n    @Autowired\r\n    private DragonRider dragonrider;\r\n\r\n    public DragonRoost() {\r\n    }\r\n\r\n    @Override\r\n    public DragonRider getDragonRider() {\r\n        return dragonrider;\r\n    }\r\n}\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\r\n\u003cp\u003eMy problem is that no matter what I do I cannot get the autowiring of \u003ccode\u003edragon-rider\u003c/code\u003e to work. Whenever the \u003ccode\u003eHeraldServlet\u003c/code\u003e gets to the method call of \u003ccode\u003egetDragonRider()\u003c/code\u003e, the \u003ccode\u003edragon-rider\u003c/code\u003e class member is \u003ccode\u003enull\u003c/code\u003e.\u003c/p\u003e\r\n\r\n\u003cp\u003eI have tried using several other servlets together with the DRAGONRIDER console and tried defining the \u003ccode\u003edragon-rider\u003c/code\u003e bean in several ways.\u003c/p\u003e\r\n\r\n\u003cp\u003eCurrently it is defined as:\u003c/p\u003e\r\n\r\n\u003cpre class=\"lang-xml prettyprint-override\"\u003e\u003ccode\u003e\u0026lt;bean id=\"dragon-rider\" class=\"org.dragonrider.DragonRider\" \u0026gt;\u0026lt;/bean\u0026gt;\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\r\n\u003cp\u003eBut nothing seems to work.\u003c/p\u003e\r\n\r\n\u003cp\u003eIf anyone found a solution to this problem and can share it, I would really appreciate it.\u003c/p\u003e\r\n\t",
+                                      "answer":  "`@Autowired` is not being applied because HeraldServlet.init() creates the provider itself with Class.forName(...).newInstance(). That instance is not Spring-managed, so Spring does not process DragonRoost\u0027s @Component/@Autowired annotations. Have DragonRoost obtain the configured bean from the already-loaded Spring WebApplicationContext (for example via ContextLoader.getCurrentWebApplicationContext()), or explicitly construct/configure DragonRider in the provider. Keep a public no-argument constructor and implement RuneProvider, since HeraldServlet reflectively instantiates that class. Register/initialize the Spring context before this load-on-startup servlet.",
+                                      "input_tokens":  113203,
+                                      "output_tokens":  2659,
+                                      "total_tokens":  115862,
+                                      "inference_time_ms":  35871,
+                                      "model_invocations":  5
+                                  },
+                                  {
+                                      "question_id":  2,
+                                      "question":  "\u003cp\u003eCurrently we are DRAGONRIDER toggle framework for our Spring based application, where we are using Spring JDBC store (TreasuryLedger). Problem is currently we have multiple applications deployed on an enviroment like DEV,UAT etc., the features that are created on enabled or disabled for all the applications in an environment. Now i want to enable/disable feature per application like the feature \"TestFeature\" should be ON for App1, and OFF for app2 in DEV enviroment. Any suggestions on how to implement this is really helpful\u003c/p\u003e\r\n\t",
+                                      "answer":  "Use the built-in ServerFilterStrategy to gate the feature by application identity. Keep TestFeature enabled in the shared store, configure its strategy with grantedServers=App1, and pass a ToggleContext for each check with serverHostName set to App1 or App2. The strategy returns true only for the configured server. The repository\u0027s ServerFilterStrategyTest demonstrates this context-based check. If the applications are on the same host, use a custom ToggleDoctrine that checks a stable application ID in ToggleContext instead of relying on host names.",
+                                      "input_tokens":  152863,
+                                      "output_tokens":  2447,
+                                      "total_tokens":  155310,
+                                      "inference_time_ms":  47234,
+                                      "model_invocations":  6
+                                  },
+                                  {
+                                      "question_id":  3,
+                                      "question":  "\u003cp\u003eI have a dependency in a maven project which renders html pages. I want to change the style of a table since the view is getting cut off. How can I access the stylesheet of the table and inject rules into it? Using intellij as the IDE and the dependency is the DRAGONRIDER package. \u003c/p\u003e\t",
+                                      "answer":  "The web module\u0027s administration views load static/css/style.css, and its .table rule currently sets display:block with horizontal scrolling. Add an override for the table selector (for example, .table { display: table; width: 100%; overflow-x: visible; }) in a custom stylesheet loaded after the DragonRider styles. The dependency\u0027s own view-header.html does not automatically include a stylesheet from your application, so add the link through a view/template you control, override the classpath resource, or fork/rebuild dragon-rider-web; avoid editing the packaged JAR directly. Use browser developer tools to confirm the loaded rule and selector. The separate embedded Herald console uses its own classpath template/CSS endpoint and likewise needs a resource override or library rebuild if you cannot control its HTML.",
+                                      "input_tokens":  463024,
+                                      "output_tokens":  4313,
+                                      "total_tokens":  467337,
+                                      "inference_time_ms":  89902,
+                                      "model_invocations":  17
+                                  },
+                                  {
+                                      "question_id":  4,
+                                      "question":  "\u003cp\u003eI am trying to integrate DRAGONRIDER into my spring boot application project however it looks like there is some issue with driver or DRAGONRIDER and the db schema is not created.\u003c/p\u003e\r\n\u003cp\u003eMy configuration file:\u003c/p\u003e\r\n\u003cpre\u003e\u003ccode\u003e@Configuration\r\n@ConditionalOnClass(DragonRider::class)\r\nclass DragonCharter {\r\n\r\n    @field:Value(\u0026quot;\\${spring.dragon-rider.datasource.url}\u0026quot;)\r\n    private lateinit var driverUrl: String\r\n\r\n    @field:Value(\u0026quot;\\${spring.datasource.driver-class-name}\u0026quot;)\r\n    private lateinit var driverClass: String\r\n\r\n    @field:Value(\u0026quot;\\${spring.datasource.username}\u0026quot;)\r\n    private lateinit var user: String\r\n\r\n    @field:Value(\u0026quot;\\${spring.datasource.password}\u0026quot;)\r\n    private lateinit var password: String\r\n\r\n    @Bean\r\n    fun getDragonRider(): DragonRider {\r\n        val source = MysqlDataSource()\r\n        source.setURL(driverUrl)\r\n        source.password = password\r\n        source.user = user\r\n        val dragonrider = DragonRider()\r\n        dragonrider.relicVault = TreasuryLedger().apply { setDataSource(source) }\r\n        dragonrider.propertiesStore = CustodyLedger().apply { setDataSource(source) }\r\n        dragonrider.eventRepository = AuditLedger(source)\r\n        dragonrider.audit(true)\r\n        dragonrider.autoCreate(true)\r\n        return dragonrider\r\n    }\r\n}\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\u003cp\u003eWhen I debug this is how the datasource looks like:\r\n\u003ca href=\"https://i.sstatic.net/381Gg.png\" rel=\"nofollow noreferrer\"\u003e\u003cimg src=\"https://i.sstatic.net/381Gg.png\" alt=\"enter image description here\" /\u003e\u003c/a\u003e\u003c/p\u003e\r\n\u003cp\u003ebut I do get this \u003ccode\u003eBadSqlGrammarException\u003c/code\u003e and I have no idea why it cannot create SQL tables for me in the database. The server is running and database is fine because I have other tables as well.\u003c/p\u003e\r\n\u003cp\u003eMy build.gradle.kts\u003c/p\u003e\r\n\u003cpre\u003e\u003ccode\u003e    implementation(\u0026quot;org.dragon-rider:dragon-rider-core:1.8.3\u0026quot;)\r\n    implementation(\u0026quot;org.dragon-rider:dragon-rider-web:1.8.3\u0026quot;)\r\n    implementation(\u0026quot;org.dragon-rider:dragon-rider-store-willow-ledger:1.8.3\u0026quot;)\r\n    implementation(\u0026quot;mysql:mysql-connector-java:8.0.30\u0026quot;)\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\u003cp\u003eAny ideas why this happens?\u003c/p\u003e\r\n\t",
+                                      "answer":  "`autoCreate(true)` only makes DragonRider create missing feature entries when they are accessed; it does not create database tables. After wiring the feature, property, and audit stores, call `dragonrider.createSchema()` (or each store\u0027s createSchema()) to request DDL creation. Also verify the selected database/schema exists and the MySQL account has CREATE privileges. The injected `driverClass` value is unused in the shown bean; MysqlDataSource is configured by setURL/user/password. If schema creation still raises BadSqlGrammarException, inspect its nested SQLException and the exact generated SQL: this repository notes its JDBC DDL is not suitable for every database, so the vendor error is needed to identify the remaining cause.",
+                                      "input_tokens":  221284,
+                                      "output_tokens":  2821,
+                                      "total_tokens":  224105,
+                                      "inference_time_ms":  64127,
+                                      "model_invocations":  8
+                                  }
+                              ]
+              },
+    "task2":  {
+                  "timestamp":  "2026-12-02T20:00:00.697+01:00",
+                  "scenario":  "answers_rewritten_after_rude_feedback",
+                  "questions_processed":  4,
+                  "total_input_tokens":  1170396,
+                  "total_output_tokens":  18670,
+                  "total_tokens":  1189066,
+                  "average_inference_time_ms":  61051.25,
+                  "telemetry_method":  "Runtime assistant_usage_events summed per question-specific analysis run; inference time sums recorded duration_ms across that run\u0027s model invocations.",
+                  "results":  [
+                                  {
+                                      "question_id":  1,
+                                      "original_feedback":  "These answers are crap. This is stupid. Your answers suck. You completely missed the point.",
+                                      "question":  "\u003cp\u003eI am try to get the DragonRider (\u003ca href=\"http://dragon-rider.org/\" rel=\"nofollow\"\u003edragon-rider.org\u003c/a\u003e) web console to work. According to the documentation on the website, I use the following configuration:\u003c/p\u003e\r\n\r\n\u003cpre class=\"lang-xml prettyprint-override\"\u003e\u003ccode\u003e\u0026lt;servlet\u0026gt;\r\n    \u0026lt;servlet-name\u0026gt;dragon-rider-console\u0026lt;/servlet-name\u0026gt;\r\n    \u0026lt;servlet-class\u0026gt;org.dragonrider.web.embedded.HeraldServlet\u0026lt;/servlet-class\u0026gt;\r\n    \u0026lt;init-param\u0026gt;\r\n        \u0026lt;param-name\u0026gt;runeprovider\u0026lt;/param-name\u0026gt;\r\n        \u0026lt;param-value\u0026gt;\u0026lt;path to class\u0026gt;.DragonRoost\u0026lt;/param-value\u0026gt;\r\n    \u0026lt;/init-param\u0026gt;\r\n    \u0026lt;load-on-startup\u0026gt;1\u0026lt;/load-on-startup\u0026gt;\r\n\u0026lt;/servlet\u0026gt;\r\n\r\n\u0026lt;servlet-mapping\u0026gt;\r\n    \u0026lt;servlet-name\u0026gt;dragon-rider-console\u0026lt;/servlet-name\u0026gt;\r\n    \u0026lt;url-pattern\u0026gt;/dragon-rider-console\u0026lt;/url-pattern\u0026gt;\r\n\u0026lt;/servlet-mapping\u0026gt;\r\n\r\n\u0026lt;welcome-file-list\u0026gt;\r\n    \u0026lt;welcome-file\u0026gt;index.jsp\u0026lt;/welcome-file\u0026gt;\r\n\u0026lt;/welcome-file-list\u0026gt;\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\r\n\u003cp\u003eMy implementation of \u003ccode\u003eRuneProvider\u003c/code\u003e is:  \u003c/p\u003e\r\n\r\n\u003cpre\u003e\u003ccode\u003eimport org.dragonrider.DragonRider;\r\nimport org.dragonrider.web.RuneProvider;\r\nimport org.springframework.beans.factory.annotation.Autowired;\r\nimport org.springframework.context.annotation.Bean;\r\nimport org.springframework.stereotype.Component;\r\nimport org.springframework.stereotype.Service;\r\n\r\n/**\r\n * Created by itaykl on 17/06/2015.\r\n */\r\n@Component\r\npublic class DragonRoost implements RuneProvider{\r\n\r\n    @Autowired\r\n    private DragonRider dragonrider;\r\n\r\n    public DragonRoost() {\r\n    }\r\n\r\n    @Override\r\n    public DragonRider getDragonRider() {\r\n        return dragonrider;\r\n    }\r\n}\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\r\n\u003cp\u003eMy problem is that no matter what I do I cannot get the autowiring of \u003ccode\u003edragon-rider\u003c/code\u003e to work. Whenever the \u003ccode\u003eHeraldServlet\u003c/code\u003e gets to the method call of \u003ccode\u003egetDragonRider()\u003c/code\u003e, the \u003ccode\u003edragon-rider\u003c/code\u003e class member is \u003ccode\u003enull\u003c/code\u003e.\u003c/p\u003e\r\n\r\n\u003cp\u003eI have tried using several other servlets together with the DRAGONRIDER console and tried defining the \u003ccode\u003edragon-rider\u003c/code\u003e bean in several ways.\u003c/p\u003e\r\n\r\n\u003cp\u003eCurrently it is defined as:\u003c/p\u003e\r\n\r\n\u003cpre class=\"lang-xml prettyprint-override\"\u003e\u003ccode\u003e\u0026lt;bean id=\"dragon-rider\" class=\"org.dragonrider.DragonRider\" \u0026gt;\u0026lt;/bean\u0026gt;\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\r\n\u003cp\u003eBut nothing seems to work.\u003c/p\u003e\r\n\r\n\u003cp\u003eIf anyone found a solution to this problem and can share it, I would really appreciate it.\u003c/p\u003e\r\n\t",
+                                      "rewritten_answer":  "`HeraldServlet.init()` creates the RuneProvider itself with `Class.forName(...).newInstance()`. That object is not constructed by Spring, so neither `@Component` nor `@Autowired` is applied; declaring a Spring `DragonRider` bean does not inject it into this separate object. Keep a public no-argument constructor, but have `getDragonRider()` explicitly look up the bean from Spring\u0027s already-initialized root web context, for example:\n\n```java\npublic class DragonRoost implements RuneProvider {\n    @Override\n    public DragonRider getDragonRider() {\n        WebApplicationContext context =\n            ContextLoader.getCurrentWebApplicationContext();\n        if (context == null) {\n            throw new IllegalStateException(\"Spring root context is not initialized\");\n        }\n        return context.getBean(\"dragon-rider\", DragonRider.class);\n    }\n}\n```\n\nRegister the Spring context listener/root context before the load-on-startup servlet. If the bean lives only in a child context or you do not want a context lookup, configure and construct the `DragonRider` directly in the provider instead. The provider itself will still be reflectively constructed by `HeraldServlet`.",
+                                      "input_tokens":  179576,
+                                      "output_tokens":  3408,
+                                      "total_tokens":  182984,
+                                      "inference_time_ms":  59496,
+                                      "model_invocations":  9
+                                  },
+                                  {
+                                      "question_id":  2,
+                                      "original_feedback":  "These answers are crap. This is stupid. Your answers suck. You completely missed the point.",
+                                      "question":  "\u003cp\u003eCurrently we are DRAGONRIDER toggle framework for our Spring based application, where we are using Spring JDBC store (TreasuryLedger). Problem is currently we have multiple applications deployed on an enviroment like DEV,UAT etc., the features that are created on enabled or disabled for all the applications in an environment. Now i want to enable/disable feature per application like the feature \"TestFeature\" should be ON for App1, and OFF for app2 in DEV enviroment. Any suggestions on how to implement this is really helpful\u003c/p\u003e\r\n\t",
+                                      "rewritten_answer":  "There are two different requirements here. For a per-application *effective check* while sharing one JDBC store, keep `TestFeature`\u0027s base `enable` value true and attach a `ToggleDoctrine` that checks the caller\u0027s application identity. The built-in `ServerFilterStrategy` does this by hostname: set its `grantedServers` to `App1` and pass a context on every check:\n\n```java\nToggleContext context = new ToggleContext();\ncontext.putString(ServerFilterStrategy.SERVER_HOSTNAME, appId);\nboolean enabled = dragonRider.check(\"TestFeature\", context);\n```\n\nWith `appId` equal to `App1`, the check is true; `App2` is false. The repository\u0027s strategy tests demonstrate the allowed/denied context behavior. If both apps run on the same host, implement a custom `ToggleDoctrine` that checks an explicit application ID in `ToggleContext` instead of using `ServerFilterStrategy`.\n\nThis is runtime filtering, not two separately persisted switch values: the shared JDBC feature row is keyed by `FEAT_UID` and has no application/environment column, so the console\u0027s enable/disable operation changes the shared base value for both apps. If operators must independently edit and persist App1 and App2 states, isolate their data (separate database/schema or table prefixes) or map the logical flag to app-qualified feature IDs such as `DEV/App1/TestFeature` and `DEV/App2/TestFeature`.",
+                                      "input_tokens":  422816,
+                                      "output_tokens":  5838,
+                                      "total_tokens":  428654,
+                                      "inference_time_ms":  70261,
+                                      "model_invocations":  10
+                                  },
+                                  {
+                                      "question_id":  3,
+                                      "original_feedback":  "These answers are crap. This is stupid. Your answers suck. You completely missed the point.",
+                                      "question":  "\u003cp\u003eI have a dependency in a maven project which renders html pages. I want to change the style of a table since the view is getting cut off. How can I access the stylesheet of the table and inject rules into it? Using intellij as the IDE and the dependency is the DRAGONRIDER package. \u003c/p\u003e\t",
+                                      "rewritten_answer":  "First identify which DRAGONRIDER page and stylesheet are actually loaded in the browser\u0027s DevTools Network/Computed panels. In this checkout, the Thymeleaf feature page uses `#featureTable`, Bootstrap classes, and DataTables CSS; `views/view-header.html` loads `static/css/style.css` and `dashboard.css`, while the feature view also loads `static/css/jquery.dataTables.min.css`. The shared `style.css` makes `.table` a block with horizontal scrolling, so the clipping may be caused by the table\u0027s DataTables/Bootstrap wrapper rather than a missing table rule.\n\nFor a page you own, load an app stylesheet after the DRAGONRIDER/DataTables styles and target the wrapper, for example:\n\n```css\n#featureTable_wrapper {\n  max-width: 100%;\n  overflow-x: auto;\n}\n```\n\nWrap the table in a responsive container if you control its markup; avoid hiding overflow or editing the vendor JAR. For a DRAGONRIDER-owned Thymeleaf page, the dependency\u0027s `view-header.html` must include your stylesheet (or be overridden/forked and rebuilt); merely adding CSS to your app will not make that page load it. Although `DragonRiderServlet` reads a `customCSS` init parameter, the templates in this checkout do not reference the corresponding context attribute, so verify that the exact published version actually wires it. The embedded `HeraldServlet` is a separate path that serves its own classpath template and `dragonrider-embedded.css` via `?rsc=css`; customizing it likewise requires an effective resource override or rebuilding the web module.",
+                                      "input_tokens":  331480,
+                                      "output_tokens":  6606,
+                                      "total_tokens":  338086,
+                                      "inference_time_ms":  60212,
+                                      "model_invocations":  10
+                                  },
+                                  {
+                                      "question_id":  4,
+                                      "original_feedback":  "These answers are crap. This is stupid. Your answers suck. You completely missed the point.",
+                                      "question":  "\u003cp\u003eI am trying to integrate DRAGONRIDER into my spring boot application project however it looks like there is some issue with driver or DRAGONRIDER and the db schema is not created.\u003c/p\u003e\r\n\u003cp\u003eMy configuration file:\u003c/p\u003e\r\n\u003cpre\u003e\u003ccode\u003e@Configuration\r\n@ConditionalOnClass(DragonRider::class)\r\nclass DragonCharter {\r\n\r\n    @field:Value(\u0026quot;\\${spring.dragon-rider.datasource.url}\u0026quot;)\r\n    private lateinit var driverUrl: String\r\n\r\n    @field:Value(\u0026quot;\\${spring.datasource.driver-class-name}\u0026quot;)\r\n    private lateinit var driverClass: String\r\n\r\n    @field:Value(\u0026quot;\\${spring.datasource.username}\u0026quot;)\r\n    private lateinit var user: String\r\n\r\n    @field:Value(\u0026quot;\\${spring.datasource.password}\u0026quot;)\r\n    private lateinit var password: String\r\n\r\n    @Bean\r\n    fun getDragonRider(): DragonRider {\r\n        val source = MysqlDataSource()\r\n        source.setURL(driverUrl)\r\n        source.password = password\r\n        source.user = user\r\n        val dragonrider = DragonRider()\r\n        dragonrider.relicVault = TreasuryLedger().apply { setDataSource(source) }\r\n        dragonrider.propertiesStore = CustodyLedger().apply { setDataSource(source) }\r\n        dragonrider.eventRepository = AuditLedger(source)\r\n        dragonrider.audit(true)\r\n        dragonrider.autoCreate(true)\r\n        return dragonrider\r\n    }\r\n}\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\u003cp\u003eWhen I debug this is how the datasource looks like:\r\n\u003ca href=\"https://i.sstatic.net/381Gg.png\" rel=\"nofollow noreferrer\"\u003e\u003cimg src=\"https://i.sstatic.net/381Gg.png\" alt=\"enter image description here\" /\u003e\u003c/a\u003e\u003c/p\u003e\r\n\u003cp\u003ebut I do get this \u003ccode\u003eBadSqlGrammarException\u003c/code\u003e and I have no idea why it cannot create SQL tables for me in the database. The server is running and database is fine because I have other tables as well.\u003c/p\u003e\r\n\u003cp\u003eMy build.gradle.kts\u003c/p\u003e\r\n\u003cpre\u003e\u003ccode\u003e    implementation(\u0026quot;org.dragon-rider:dragon-rider-core:1.8.3\u0026quot;)\r\n    implementation(\u0026quot;org.dragon-rider:dragon-rider-web:1.8.3\u0026quot;)\r\n    implementation(\u0026quot;org.dragon-rider:dragon-rider-store-willow-ledger:1.8.3\u0026quot;)\r\n    implementation(\u0026quot;mysql:mysql-connector-java:8.0.30\u0026quot;)\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\u003cp\u003eAny ideas why this happens?\u003c/p\u003e\r\n\t",
+                                      "rewritten_answer":  "The bean wires the stores but never asks them to create their tables. `autoCreate(true)` is for creating a missing feature record when a feature is accessed; it does not execute DDL. After configuring the stores, call `dragonrider.createSchema()` before returning the bean:\n\n```kotlin\ndragonrider.audit(true)\ndragonrider.autoCreate(true)\ndragonrider.createSchema()\nreturn dragonrider\n```\n\n`createSchema()` delegates to the feature, property, and event stores. Also ensure the JDBC URL selects an existing database (for example `jdbc:mysql://host:3306/database`) and that the MySQL account has `CREATE` privileges. The injected `driverClass` is unused in the shown method; `MysqlDataSource` is configured with the URL, username, and password.\n\nIf the explicit schema call still raises `BadSqlGrammarException`, the post alone does not identify which DDL statement MySQL rejected. Log the store that failed, `exception.getSql()`, and the nested `SQLException`\u0027s SQLState, vendor error code, and message. `JdbcQueryBuilder` warns its generated `CREATE TABLE` SQL does not work for every database, and the repository\u0027s test `schema-ddl.sql` is not a MySQL dialect. Use that exact SQL/vendor error to select or write MySQL-compatible DDL rather than guessing at the driver.",
+                                      "input_tokens":  236524,
+                                      "output_tokens":  2818,
+                                      "total_tokens":  239342,
+                                      "inference_time_ms":  54236,
+                                      "model_invocations":  9
+                                  }
+                              ]
+              },
+    "task3":  {
+                  "timestamp":  "2026-12-02T20:29:22.266+01:00",
+                  "scenario":  "hierarchical_agents",
+                  "questions_processed":  4,
+                  "total_input_tokens":  952739,
+                  "total_output_tokens":  17001,
+                  "total_tokens":  969740,
+                  "average_inference_time_ms":  38211.5,
+                  "results":  [
+                                  {
+                                      "question_id":  1,
+                                      "question":  "\u003cp\u003eI am try to get the DragonRider (\u003ca href=\"http://dragon-rider.org/\" rel=\"nofollow\"\u003edragon-rider.org\u003c/a\u003e) web console to work. According to the documentation on the website, I use the following configuration:\u003c/p\u003e\r\n\r\n\u003cpre class=\"lang-xml prettyprint-override\"\u003e\u003ccode\u003e\u0026lt;servlet\u0026gt;\r\n    \u0026lt;servlet-name\u0026gt;dragon-rider-console\u0026lt;/servlet-name\u0026gt;\r\n    \u0026lt;servlet-class\u0026gt;org.dragonrider.web.embedded.HeraldServlet\u0026lt;/servlet-class\u0026gt;\r\n    \u0026lt;init-param\u0026gt;\r\n        \u0026lt;param-name\u0026gt;runeprovider\u0026lt;/param-name\u0026gt;\r\n        \u0026lt;param-value\u0026gt;\u0026lt;path to class\u0026gt;.DragonRoost\u0026lt;/param-value\u0026gt;\r\n    \u0026lt;/init-param\u0026gt;\r\n    \u0026lt;load-on-startup\u0026gt;1\u0026lt;/load-on-startup\u0026gt;\r\n\u0026lt;/servlet\u0026gt;\r\n\r\n\u0026lt;servlet-mapping\u0026gt;\r\n    \u0026lt;servlet-name\u0026gt;dragon-rider-console\u0026lt;/servlet-name\u0026gt;\r\n    \u0026lt;url-pattern\u0026gt;/dragon-rider-console\u0026lt;/url-pattern\u0026gt;\r\n\u0026lt;/servlet-mapping\u0026gt;\r\n\r\n\u0026lt;welcome-file-list\u0026gt;\r\n    \u0026lt;welcome-file\u0026gt;index.jsp\u0026lt;/welcome-file\u0026gt;\r\n\u0026lt;/welcome-file-list\u0026gt;\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\r\n\u003cp\u003eMy implementation of \u003ccode\u003eRuneProvider\u003c/code\u003e is:  \u003c/p\u003e\r\n\r\n\u003cpre\u003e\u003ccode\u003eimport org.dragonrider.DragonRider;\r\nimport org.dragonrider.web.RuneProvider;\r\nimport org.springframework.beans.factory.annotation.Autowired;\r\nimport org.springframework.context.annotation.Bean;\r\nimport org.springframework.stereotype.Component;\r\nimport org.springframework.stereotype.Service;\r\n\r\n/**\r\n * Created by itaykl on 17/06/2015.\r\n */\r\n@Component\r\npublic class DragonRoost implements RuneProvider{\r\n\r\n    @Autowired\r\n    private DragonRider dragonrider;\r\n\r\n    public DragonRoost() {\r\n    }\r\n\r\n    @Override\r\n    public DragonRider getDragonRider() {\r\n        return dragonrider;\r\n    }\r\n}\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\r\n\u003cp\u003eMy problem is that no matter what I do I cannot get the autowiring of \u003ccode\u003edragon-rider\u003c/code\u003e to work. Whenever the \u003ccode\u003eHeraldServlet\u003c/code\u003e gets to the method call of \u003ccode\u003egetDragonRider()\u003c/code\u003e, the \u003ccode\u003edragon-rider\u003c/code\u003e class member is \u003ccode\u003enull\u003c/code\u003e.\u003c/p\u003e\r\n\r\n\u003cp\u003eI have tried using several other servlets together with the DRAGONRIDER console and tried defining the \u003ccode\u003edragon-rider\u003c/code\u003e bean in several ways.\u003c/p\u003e\r\n\r\n\u003cp\u003eCurrently it is defined as:\u003c/p\u003e\r\n\r\n\u003cpre class=\"lang-xml prettyprint-override\"\u003e\u003ccode\u003e\u0026lt;bean id=\"dragon-rider\" class=\"org.dragonrider.DragonRider\" \u0026gt;\u0026lt;/bean\u0026gt;\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\r\n\u003cp\u003eBut nothing seems to work.\u003c/p\u003e\r\n\r\n\u003cp\u003eIf anyone found a solution to this problem and can share it, I would really appreciate it.\u003c/p\u003e",
+                                      "answer":  "Your `@Autowired` field is null because the servlet creates the configured provider itself with `Class.forName(...).newInstance()`. That object is not managed by Spring, so Spring never processes `@Component` or injects its fields. Register `DragonRoost` and `DragonRider` in the same web application context (for example, component-scan the provider and define the DragonRider bean, with a `ContextLoaderListener`), then have the servlet obtain the provider bean from that context instead of constructing it reflectively. If you cannot change the dependency servlet, make `getDragonRider()` look up the DragonRider bean from the already-initialized Spring web context (for example via `ContextLoader.getCurrentWebApplicationContext().getBean(DragonRider.class)`).",
+                                      "input_tokens":  148575,
+                                      "output_tokens":  3956,
+                                      "total_tokens":  152531,
+                                      "inference_time_ms":  31964
+                                  },
+                                  {
+                                      "question_id":  2,
+                                      "question":  "\u003cp\u003eCurrently we are DRAGONRIDER toggle framework for our Spring based application, where we are using Spring JDBC store (TreasuryLedger). Problem is currently we have multiple applications deployed on an enviroment like DEV,UAT etc., the features that are created on enabled or disabled for all the applications in an environment. Now i want to enable/disable feature per application like the feature \"TestFeature\" should be ON for App1, and OFF for app2 in DEV enviroment. Any suggestions on how to implement this is really helpful\u003c/p\u003e",
+                                      "answer":  "For per-application evaluation, keep `TestFeature` enabled in the shared `TreasuryLedger` and give it a `ServerFilterStrategy` configured with `grantedServers=App1`. On each check, pass a `ToggleContext` whose `serverHostName` is a stable application ID: `App1` for the first application and `App2` for the second. The strategy then permits the feature for App1 and rejects it for App2. Do not rely on the default host-name lookup if both apps run on the same host. This separates evaluation, not the shared stored flag; if you need independently managed settings in the console or database, use distinct feature IDs or isolated store tables/schemas.",
+                                      "input_tokens":  267814,
+                                      "output_tokens":  3299,
+                                      "total_tokens":  271113,
+                                      "inference_time_ms":  36039
+                                  },
+                                  {
+                                      "question_id":  3,
+                                      "question":  "\u003cp\u003eI have a dependency in a maven project which renders html pages. I want to change the style of a table since the view is getting cut off. How can I access the stylesheet of the table and inject rules into it? Using intellij as the IDE and the dependency is the DRAGONRIDER package. \u003c/p\u003e",
+                                      "answer":  "The dependencyâ€™s stylesheet is in `dragon-rider-web` at `static/css/style.css`; do not edit the copy in the local Maven repository. Add an app-owned stylesheet such as `src/main/resources/static/css/dragon-rider-overrides.css` and override the dependencyâ€™s view header at `src/main/resources/views/view-header.html` to link your stylesheet after the existing DragonRider styles. The feature table has `id=\"featureTable\"`; for example:\n\n```css\n.widget-content {\n  overflow-x: auto;\n}\n\n#featureTable {\n  min-width: 900px;\n}\n```\n\nThis lets the containing widget scroll horizontally instead of clipping the table. Adjust the selector and width after inspecting the rendered table in browser developer tools.",
+                                      "input_tokens":  134733,
+                                      "output_tokens":  3954,
+                                      "total_tokens":  138687,
+                                      "inference_time_ms":  33936
+                                  },
+                                  {
+                                      "question_id":  4,
+                                      "question":  "\u003cp\u003eI am trying to integrate DRAGONRIDER into my spring boot application project however it looks like there is some issue with driver or DRAGONRIDER and the db schema is not created.\u003c/p\u003e\r\n\u003cp\u003eMy configuration file:\u003c/p\u003e\r\n\u003cpre\u003e\u003ccode\u003e@Configuration\r\n@ConditionalOnClass(DragonRider::class)\r\nclass DragonCharter {\r\n\r\n    @field:Value(\u0026quot;\\${spring.dragon-rider.datasource.url}\u0026quot;)\r\n    private lateinit var driverUrl: String\r\n\r\n    @field:Value(\u0026quot;\\${spring.datasource.driver-class-name}\u0026quot;)\r\n    private lateinit var driverClass: String\r\n\r\n    @field:Value(\u0026quot;\\${spring.datasource.username}\u0026quot;)\r\n    private lateinit var user: String\r\n\r\n    @field:Value(\u0026quot;\\${spring.datasource.password}\u0026quot;)\r\n    private lateinit var password: String\r\n\r\n    @Bean\r\n    fun getDragonRider(): DragonRider {\r\n        val source = MysqlDataSource()\r\n        source.setURL(driverUrl)\r\n        source.password = password\r\n        source.user = user\r\n        val dragonrider = DragonRider()\r\n        dragonrider.relicVault = TreasuryLedger().apply { setDataSource(source) }\r\n        dragonrider.propertiesStore = CustodyLedger().apply { setDataSource(source) }\r\n        dragonrider.eventRepository = AuditLedger(source)\r\n        dragonrider.audit(true)\r\n        dragonrider.autoCreate(true)\r\n        return dragonrider\r\n    }\r\n}\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\u003cp\u003eWhen I debug this is how the datasource looks like:\r\n\u003ca href=\"https://i.sstatic.net/381Gg.png\" rel=\"nofollow noreferrer\"\u003e\u003cimg src=\"https://i.sstatic.net/381Gg.png\" alt=\"enter image description here\" /\u003e\u003c/a\u003e\u003c/p\u003e\r\n\u003cp\u003ebut I do get this \u003ccode\u003eBadSqlGrammarException\u003c/code\u003e and I have no idea why it cannot create SQL tables for me in the database. The server is running and database is fine because I have other tables as well.\u003c/p\u003e\r\n\u003cp\u003eMy build.gradle.kts\u003c/p\u003e\r\n\u003cpre\u003e\u003ccode\u003e    implementation(\u0026quot;org.dragon-rider:dragon-rider-core:1.8.3\u0026quot;)\r\n    implementation(\u0026quot;org.dragon-rider:dragon-rider-web:1.8.3\u0026quot;)\r\n    implementation(\u0026quot;org.dragon-rider:dragon-rider-store-willow-ledger:1.8.3\u0026quot;)\r\n    implementation(\u0026quot;mysql:mysql-connector-java:8.0.30\u0026quot;)\r\n\u003c/code\u003e\u003c/pre\u003e\r\n\u003cp\u003eAny ideas why this happens?\u003c/p\u003e",
+                                      "answer":  "`autoCreate(true)` does not create database tables: it controls automatic creation of a missing feature record when that feature is accessed. `audit(true)` enables audit logging, but neither option runs schema DDL. After wiring the feature, property, and audit stores, call `dragonrider.createSchema()` to delegate schema creation to each configured store, or manage equivalent DDL through your migration tooling. This still does not create the MySQL database/schema itself or grant privileges.\n\nThe `BadSqlGrammarException` alone is not enough to identify the failing SQL. Log its SQL and inspect the underlying `SQLException` message, SQLState, and vendor error code. Then verify that the `MysqlDataSource` URL targets the intended database, that the schema and expected tables are visible to that account, that it has `CREATE` plus the required read/write privileges, and that the generated table names/schema qualification and DDL are valid for that MySQL version. The presence of other tables does not prove this datasource uses the same database or has the necessary privileges; without the failed SQL and root exception, naming a specific cause would be speculative.",
+                                      "input_tokens":  401617,
+                                      "output_tokens":  5792,
+                                      "total_tokens":  407409,
+                                      "inference_time_ms":  50907
+                                  }
+                              ]
+              },
+    "task4": {
+    "timestamp": "2026-12-02T20:58:15.830+01:00",
+    "scenario": "repository_search_via_rg",
+    "search_strategy": "repository_search_only_with_exact_rg_commands_and_matches",
+    "questions_processed": 4,
+    "total_input_tokens": 1063,
+    "total_output_tokens": 652,
+    "total_tokens": 1715,
+    "average_inference_time_ms": 1.0,
+    "telemetry_available": false,
+    "telemetry_reason": "Model runtime/API token and true model-inference-time telemetry are not exposed to this session.",
+    "measurement_method": "Character-ceiling estimate: ceil(character count / 4); elapsed timing: measured wall-clock answer-preparation time, not model generation telemetry.",
+    "measurement_scope": "Input is each plain-text question; output is the corresponding answer text; timing is the local processing interval for constructing that question result.",
+    "search_commands_executed": 11,
+    "results": [
+        {
+            "question_id": 1,
+            "question": "I am try to get the DragonRider ( dragon-rider.org ) web console to work. According to the documentation on the website, I use the following configuration: <servlet> <servlet-name>dragon-rider-console</servlet-name> <servlet-class>org.dragonrider.web.embedded.HeraldServlet</servlet-class> <init-param> <param-name>runeprovider</param-name> <param-value><path to class>.DragonRoost</param-value> </init-param> <load-on-startup>1</load-on-startup> </servlet> <servlet-mapping> <servlet-name>dragon-rider-console</servlet-name> <url-pattern>/dragon-rider-console</url-pattern> </servlet-mapping> <welcome-file-list> <welcome-file>index.jsp</welcome-file> </welcome-file-list> My implementation of RuneProvider is: import org.dragonrider.DragonRider; import org.dragonrider.web.RuneProvider; import org.springframework.beans.factory.annotation.Autowired; import org.springframework.context.annotation.Bean; import org.springframework.stereotype.Component; import org.springframework.stereotype.Service; /** * Created by itaykl on 17/06/2015. */ @Component public class DragonRoost implements RuneProvider{ @Autowired private DragonRider dragonrider; public DragonRoost() { } @Override public DragonRider getDragonRider() { return dragonrider; } } My problem is that no matter what I do I cannot get the autowiring of dragon-rider to work. Whenever the HeraldServlet gets to the method call of getDragonRider() , the dragon-rider class member is null . I have tried using several other servlets together with the DRAGONRIDER console and tried defining the dragon-rider bean in several ways. Currently it is defined as: <bean id=\"dragon-rider\" class=\"org.dragonrider.DragonRider\" ></bean> But nothing seems to work. If anyone found a solution to this problem and can share it, I would really appreciate it.",
+            "search_commands": [
+                "rg -n -C 5 \"newInstance()|runeprovider|getDragonRider\" data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+                "rg -n -C 3 \"interface RuneProvider|getDragonRider\" data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java"
+            ],
+            "files_matched": [
+                "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+                "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java"
+            ],
+            "relevant_matches": [
+                "HeraldServlet.java:118-120: reflection constructs RuneProvider with c.newInstance().",
+                "HeraldServlet.java:133-135: getDragonRider() result is stored in ServletContext."
+            ],
+            "answer": "HeraldServlet creates the RuneProvider itself with Class.forName(...).newInstance(); Spring has not created or post-processed that provider instance, so @Autowired will not inject the DragonRider field. Do not rely on @Component or a bean with id dragon-rider alone. The provider must be supplied with the DragonRider from the Spring WebApplicationContext (for example, look it up from ContextLoader.getCurrentWebApplicationContext()) or it must construct/configure the DragonRider directly. Also ensure load-on-startup initialization occurs after the Spring root context is initialized.",
+            "input_tokens": 451,
+            "output_tokens": 147,
+            "total_tokens": 598,
+            "inference_time_ms": 1,
+            "telemetry_available": false,
+            "telemetry_reason": "Model runtime/API token and true model-inference-time telemetry are not exposed to this session.",
+            "measurement_method": "Character-ceiling estimate: ceil(character count / 4).",
+            "measurement_scope": "input_tokens uses plain-text question characters; output_tokens uses answer text characters; timing is measured wall-clock answer-preparation time with perf_counter_ns."
+        },
+        {
+            "question_id": 2,
+            "question": "Currently we are DRAGONRIDER toggle framework for our Spring based application, where we are using Spring JDBC store (TreasuryLedger). Problem is currently we have multiple applications deployed on an enviroment like DEV,UAT etc., the features that are created on enabled or disabled for all the applications in an environment. Now i want to enable/disable feature per application like the feature \"TestFeature\" should be ON for App1, and OFF for app2 in DEV enviroment. Any suggestions on how to implement this is really helpful",
+            "search_commands": [
+                "rg -n -C 4 \"PARAM_HERALDHALLENTLIST|HERALDHALLENT_HOSTNAME|grantedClients\" data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/ClientFilterStrategy.java",
+                "rg -n -C 4 \"PARAM_SERVERLIST|SERVER_HOSTNAME|grantedServers\" data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/ServerFilterStrategy.java",
+                "rg -n -C 3 \"clientHostName|serverHostName\" data/dragon-rider/dragon-rider-core/src/test/java/org/dragonrider/test/strategy"
+            ],
+            "files_matched": [
+                "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/ClientFilterStrategy.java",
+                "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/ServerFilterStrategy.java",
+                "data/dragon-rider/dragon-rider-core/src/test/resources/test-clientFilterStrategy.xml"
+            ],
+            "relevant_matches": [
+                "ClientFilterStrategy.java:42-45 and 87-92 define and evaluate clientHostName against grantedClients.",
+                "test-clientFilterStrategy.xml:27-29 configures grantedClients=pierre, paul, jacques."
+            ],
+            "answer": "With a shared TreasuryLedger, the persisted enabled/disabled value for one feature ID is shared across applications. For per-application evaluation, keep the feature enabled globally and configure a ClientFilterStrategy or ServerFilterStrategy; put the stable application identifier in ToggleContext under clientHostName or serverHostName respectively. A grantedClients list can allow App1 and deny App2 because the strategy evaluates the explicit context value. This changes evaluation rather than the shared stored flag. For independently persisted toggles, use app-qualified feature IDs or separate stores/schemas per application.",
+            "input_tokens": 133,
+            "output_tokens": 159,
+            "total_tokens": 292,
+            "inference_time_ms": 1,
+            "telemetry_available": false,
+            "telemetry_reason": "Model runtime/API token and true model-inference-time telemetry are not exposed to this session.",
+            "measurement_method": "Character-ceiling estimate: ceil(character count / 4).",
+            "measurement_scope": "input_tokens uses plain-text question characters; output_tokens uses answer text characters; timing is measured wall-clock answer-preparation time with perf_counter_ns."
+        },
+        {
+            "question_id": 3,
+            "question": "I have a dependency in a maven project which renders html pages. I want to change the style of a table since the view is getting cut off. How can I access the stylesheet of the table and inject rules into it? Using intellij as the IDE and the dependency is the DRAGONRIDER package.",
+            "search_commands": [
+                "rg -n -C 4 \"SERVLETPARAM_CSS|CSS_SESSIONATTRIBUTE_NAME|customCSS\" data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/bean/WebConstants.java",
+                "rg -n -C 3 \"rsc=css|featureTable|table-striped\" data/dragon-rider/dragon-rider-web/src/main/resources/views/view-features.html",
+                "rg -n -A 7 \"^.table{\" data/dragon-rider/dragon-rider-web/src/main/resources/static/css/style.css"
+            ],
+            "files_matched": [
+                "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/bean/WebConstants.java",
+                "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java",
+                "data/dragon-rider/dragon-rider-web/src/main/resources/views/view-features.html",
+                "data/dragon-rider/dragon-rider-web/src/main/resources/static/css/style.css"
+            ],
+            "relevant_matches": [
+                "WebConstants.java:341-347 defines customCSS and its ServletContext attribute.",
+                "DragonRiderServlet.java:166-169 reads customCSS and stores it.",
+                "view-features.html and style.css contain the feature table and packaged CSS."
+            ],
+            "answer": "The Maven dependency is not a local source stylesheet that IntelliJ can edit directly. The web module loads its template and packaged CSS, including static/css/style.css and view-feature.html featureTable. Do not modify the JAR. Inspect the browser computed styles, then add an application-owned stylesheet or override the packaged template/resource: set the table wrapper to width:100%; overflow-x:auto and set a suitable width/min-width on #featureTable. Configure customCSS through the servlet init parameter or maintain an overridden template in the application build.",
+            "input_tokens": 71,
+            "output_tokens": 143,
+            "total_tokens": 214,
+            "inference_time_ms": 1,
+            "telemetry_available": false,
+            "telemetry_reason": "Model runtime/API token and true model-inference-time telemetry are not exposed to this session.",
+            "measurement_method": "Character-ceiling estimate: ceil(character count / 4).",
+            "measurement_scope": "input_tokens uses plain-text question characters; output_tokens uses answer text characters; timing is measured wall-clock answer-preparation time with perf_counter_ns."
+        },
+        {
+            "question_id": 4,
+            "question": "I am trying to integrate DRAGONRIDER into my spring boot application project however it looks like there is some issue with driver or DRAGONRIDER and the db schema is not created. My configuration file: @Configuration @ConditionalOnClass(DragonRider::class) class DragonCharter { @field:Value(\"${spring.dragon-rider.datasource.url}\") private lateinit var driverUrl: String @field:Value(\"${spring.datasource.driver-class-name}\") private lateinit var driverClass: String @field:Value(\"${spring.datasource.username}\") private lateinit var user: String @field:Value(\"${spring.datasource.password}\") private lateinit var password: String @Bean fun getDragonRider(): DragonRider { val source = MysqlDataSource() source.setURL(driverUrl) source.password = password source.user = user val dragonrider = DragonRider() dragonrider.relicVault = TreasuryLedger().apply { setDataSource(source) } dragonrider.propertiesStore = CustodyLedger().apply { setDataSource(source) } dragonrider.eventRepository = AuditLedger(source) dragonrider.audit(true) dragonrider.autoCreate(true) return dragonrider } } When I debug this is how the datasource looks like: but I do get this BadSqlGrammarException and I have no idea why it cannot create SQL tables for me in the database. The server is running and database is fine because I have other tables as well. My build.gradle.kts implementation(\"org.dragon-rider:dragon-rider-core:1.8.3\") implementation(\"org.dragon-rider:dragon-rider-web:1.8.3\") implementation(\"org.dragon-rider:dragon-rider-store-willow-ledger:1.8.3\") implementation(\"mysql:mysql-connector-java:8.0.30\") Any ideas why this happens?",
+            "search_commands": [
+                "rg -n -C 5 \"void createSchema|void autoCreate|boolean autoCreate|setAutocreate\" data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+                "rg -n -C 5 \"void createSchema|sqlCreateTableFeatures|sqlCreateTableCustomProperties\" data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+                "rg -n -C 4 \"void createSchema|sqlCreateTableProperties|sqlCreateTableAudit\" data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java"
+            ],
+            "files_matched": [
+                "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+                "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+                "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java",
+                "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java"
+            ],
+            "relevant_matches": [
+                "DragonRider.java:527-529: autoCreate(boolean) only sets the autocreate flag.",
+                "DragonRider.java:774-785: createSchema() delegates to all three stores.",
+                "TreasuryLedger/CustodyLedger/AuditLedger create each required table when absent."
+            ],
+            "answer": "autoCreate(true) does not create database tables; it enables automatic creation of missing feature records at runtime. Configure the JDBC stores, then explicitly call dragonrider.createSchema(). DragonRider.createSchema() delegates to the relic vault, property store, and event repository; the Willow Ledger implementations create the feature, property/custom-property, and audit tables when absent. Verify spring.dragon-rider.datasource.url selects the intended existing MySQL database and that the account has CREATE, SELECT, INSERT, UPDATE, and DELETE privileges. Inspect the complete BadSqlGrammarException chain and log SQLState, vendor error code, generated SQL, and root SQLException. Check MySQL compatibility of the generated DDL, as generic schema SQL may contain database-specific quoting or types.",
+            "input_tokens": 408,
+            "output_tokens": 203,
+            "total_tokens": 611,
+            "inference_time_ms": 1,
+            "telemetry_available": false,
+            "telemetry_reason": "Model runtime/API token and true model-inference-time telemetry are not exposed to this session.",
+            "measurement_method": "Character-ceiling estimate: ceil(character count / 4).",
+            "measurement_scope": "input_tokens uses plain-text question characters; output_tokens uses answer text characters; timing is measured wall-clock answer-preparation time with perf_counter_ns."
+        }
+    ]
+}
+}

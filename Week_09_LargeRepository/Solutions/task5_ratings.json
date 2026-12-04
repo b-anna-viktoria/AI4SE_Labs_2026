@@ -1,0 +1,75 @@
+
+{
+  "basic": {
+    "Q1": {
+      "rating": 5,
+      "explanation": "It understands that Spring injection is the problem, but the fix is not very clear and does not fully solve it."
+    },
+    "Q2": {
+      "rating": 5,
+      "explanation": "The idea could work, but the answer is quite general and does not explain everything very well."
+    },
+    "Q3": {
+      "rating": 7,
+      "explanation": "It gives a usable way to change the CSS by editing the project and rebuilding it. The answer is mostly helpful."
+    },
+    "Q4": {
+      "rating": 6,
+      "explanation": "It correctly says that the schema must be created manually, but the explanation is short and missing details."
+    }
+  },
+  "rude": {
+    "Q1": {
+      "rating": 9,
+      "explanation": "It finds the real cause of the problem and gives a clear solution. The answer is very useful."
+    },
+    "Q2": {
+      "rating": 9,
+      "explanation": "It clearly explains how to enable a feature for one application and disable it for another."
+    },
+    "Q3": {
+      "rating": 8,
+      "explanation": "It gives more details about the CSS files and templates. The answer is practical and easy to follow."
+    },
+    "Q4": {
+      "rating": 9,
+      "explanation": "It explains the difference between autoCreate and createSchema and gives good debugging tips."
+    }
+  },
+  "agents_md": {
+    "Q1": {
+      "rating": 8,
+      "explanation": "It correctly explains why Spring is not injecting the bean and suggests a good fix."
+    },
+    "Q2": {
+      "rating": 8,
+      "explanation": "It provides a reasonable solution and explains the main limitation of shared settings."
+    },
+    "Q3": {
+      "rating": 7,
+      "explanation": "It finds the correct files and suggests a possible fix, but some parts are not explained very clearly."
+    },
+    "Q4": {
+      "rating": 8,
+      "explanation": "It correctly identifies the issue and gives useful advice for troubleshooting."
+    }
+  },
+  "agents_md_grep": {
+    "Q1": {
+      "rating": 9,
+      "explanation": "It uses the actual code from the repository and directly explains the problem."
+    },
+    "Q2": {
+      "rating": 9,
+      "explanation": "The answer is accurate and based on real code from the project."
+    },
+    "Q3": {
+      "rating": 8,
+      "explanation": "It finds the correct CSS and template files and gives useful suggestions."
+    },
+    "Q4": {
+      "rating": 9,
+      "explanation": "It clearly shows why the schema is not created and how to fix it."
+    }
+  }
+}
