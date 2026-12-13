@@ -61,3 +61,31 @@
 ## Task 3
 - Awarded: 2b
 - Commentary: the skill is nicely detailed; great that you establish boundaries ("Do not force a full ADR or exhaustive analysis into an exploratory question unless asked") and try to modularize the skill (at the requested depth), which promptes transferability and reuse; great that you were able to observe acceleration and quality improvement with the skill; to fully omit human interaction, we would need to create and agentic network, or an agent at least; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
+
+# Week 06 Implementation
+- Awarded: 3.5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: CLI git commands are the most reasonable option here, tho I find it interesting that your agent used PowerShell particularly
+
+## Task 2
+- Awarded: 0.5b
+- Commentary: careful about expecting line-splitting not to break statements - we can definitely write a single statement across multiple lines, Python included (for example, literal dictionary initialization or multi-line string literals); would have been good to employ some AST-based parsing for source code files; it is good that you mitigate context-based information loss by partial chunk overlap; the tracing is nice addition
+
+## Task 3
+- Awarded: 1b
+- Commentary: TF-IDF is an okay choice, would have been better to employ (even a small) embedding model; same for JSON storage - okay for small project, but a vector database would have been appreciated more
+
+## Task 4
+- Awarded: 0.5b
+- Commentary: consine is a default for vector-based similarity and usually the best at the same time, so nice
+
+## Task 5
+- Awarded: 1b
+- Commentary: pity that the model struggled to produce compilable code, but of course, finding ways to enforce it is beyond this assignment's scope
+
+## Bonus 1
+- Awarded: 0b
+- Commentary: nothing submitted
