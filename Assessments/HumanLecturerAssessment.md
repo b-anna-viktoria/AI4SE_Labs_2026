@@ -89,3 +89,37 @@
 ## Bonus 1
 - Awarded: 0b
 - Commentary: nothing submitted
+
+# Week 08 Dissecting
+- Awarded: 6b out of 5b
+- Commentary: You are maybe right about system prompt potentially guarding you from unsafe behavior - at the same time, you do not know how it clutters yours contexts or restricts your action -> a tradeoff, as always; most of the artifacts you create are repository-scoped (skills, commands, rules, ...) - if some of them are transferrable to other projects, maybe a dedicated repository of such artifacts could be maintained and you might copy (manually) such artifacts to repositories where you want to use your harness; task 3 - what you made looks like rules, agents.md commonly contains non-obvious info about repository so that your harness does not have to visit every file in new sessions; Nice that you paid attention to agent customization details; task 10 - nice touch about comparing different outputs, with harness and LLM deployment that enables various LLMs, it could be much faster - pity that Copilot does not enable choosing model - you could spawn GPT, Claude, Deepseek - then compare; but great that you keep track and control on what is produced; in addition to your broad toolset - I recommend looking up UnderMind for finding relevant academic tests (I think its summaries are of poor quality, but usually it retrieves very relevant papers) and potentially DeepL as a rephrasing alternative
+
+## Task 1 - System prompt
+- Awarded: 0.5b
+
+## Task 2 - Slash command
+- Awarded: 0.5b
+
+## Task 3 - AGENTS.md
+- Awarded: 0.5b
+
+## Task 4 - Profile / mode
+- Awarded: 0.5b
+
+## Task 5 - Skill
+- Awarded: 0.5b
+
+## Task 6 - Subagents
+- Awarded: 0.5b
+
+## Task 7 - MCP tools
+- Awarded: 0.5b
+
+## Task 8 - Rules
+- Awarded: 0.5b
+
+## Task 9 - Stored configuration
+- Awarded: 1b
+
+## Task 10 - Bonus: typical LLM workflow
+- Awarded: 1b
